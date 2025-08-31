@@ -1,9 +1,19 @@
-from pydantic import BaseModel
-from typing import List, Dict, Any
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+from datetime import datetime
+import uuid
 
-class InferenceRequest(BaseModel):
-    file_path: str
+class UserBase(BaseModel):
+    name: str
+    email: EmailStr
+    team: Optional[str] = None
 
-class InferenceResponse(BaseModel):
-    video_info: Dict[str, Any]
-    tracking_results: List[Dict[str, Any]]
+class UserCreate(UserBase):
+    password: str
+
+class User(UserBase):
+    id: uuid.UUID
+    created_at: datetime
+
+    class Config:
+        orm_mode = True

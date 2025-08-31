@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # backend/routes/inference.py
 
 from fastapi import APIRouter, UploadFile, Form, HTTPException
